@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #05070a;
+  --color-surface: #0b0f14;
+  --color-surface-elevated: #101720;
+  --color-border: rgba(0, 255, 156, 0.35);
+  --color-border-hover: rgba(0, 255, 156, 0.6);
+  --color-heading: #f2fff7;
+  --color-text: #eaf5ee;
+  --color-muted: #b4c7bb;
+  --color-caption: #9fb5a8;
+  --color-matrix: #00ff9c;
+  --color-cyber: #00e5ff;
+  --color-amber: #ffb800;
+  --color-alert: #ff3b5c;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  color: var(--color-heading);
+}
+
+.heading-glow {
+  color: #f2fff7;
+  text-shadow: 0 0 18px rgba(0, 255, 156, 0.25);
+}
+
+/* Faint dot-matrix + tactical grid */
+.cyber-grid-bg {
+  background-image:
+    radial-gradient(rgba(0, 255, 156, 0.1) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 255, 156, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 156, 0.03) 1px, transparent 1px);
+  background-size: 26px 26px, 104px 104px, 104px 104px;
+}
+
+/* Subtle CRT scanline overlay (< 4% opacity) */
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 156, 0.025) 0px,
+    rgba(0, 255, 156, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Slow thin horizontal scanline sweep inside hero (< 5% opacity) */
+@keyframes hero-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(620px);
+  }
+}
+
+.hero-scan-sweep {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 156, 0.04) 50%,
+    transparent 100%
+  );
+  animation: hero-sweep 7s linear infinite;
+}
+
+/* Terminal glass bar */
+.terminal-glass {
+  background: rgba(11, 15, 20, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Blinking block cursor for command headings */
+@keyframes block-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-block {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-left: 0.35em;
+  vertical-align: -0.1em;
+  background-color: #00ff9c;
+  animation: block-blink 1.1s steps(1, end) infinite;
+}
+
+/* Subtle CSS-only glitch/scan on Hero name hover (300ms) */
+@keyframes hero-glitch {
+  0% {
+    text-shadow: 0 0 18px rgba(0, 255, 156, 0.25);
+    transform: translate(0, 0);
+  }
+  25% {
+    text-shadow: -2px 0 rgba(0, 255, 156, 0.7), 2px 0 rgba(0, 229, 255, 0.6);
+    transform: translate(1px, 0);
+  }
+  50% {
+    text-shadow: 2px 0 rgba(255, 59, 92, 0.5), -2px 0 rgba(0, 255, 156, 0.7);
+    transform: translate(-1px, 0);
+  }
+  75% {
+    text-shadow: -1px 0 rgba(0, 229, 255, 0.6), 1px 0 rgba(0, 255, 156, 0.7);
+    transform: translate(0.5px, 0);
+  }
+  100% {
+    text-shadow: 0 0 18px rgba(0, 255, 156, 0.25);
+    transform: translate(0, 0);
+  }
+}
+
+.hero-name-glitch:hover {
+  animation: hero-glitch 300ms steps(2, end) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-block {
+    animation: none;
+    opacity: 1;
+  }
+  .hero-name-glitch:hover {
+    animation: none;
+  }
+  .heading-glow {
+    text-shadow: none;
+  }
+  .hero-scan-sweep {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Custom green scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 156, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 156, 0.6);
+}
+
+/* Accessible green focus rings */
+:focus-visible {
+  outline: 2px solid #00ff9c;
+  outline-offset: 3px;
+}
+
+/* Selection */
+::selection {
+  background: #00ff9c;
+  color: #05070a;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #00ff9c;
+  color: #05070a;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 150ms ease-out;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
